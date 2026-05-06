@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vaccination-sqlite-pvc
+  namespace: default
+  labels:
+    app: vaccination-center
+spec:
+  accessModes:
+    - ReadWriteOnce        # SQLite = accès mono-nœud (1 seul pod à la fois)
+  resources:
+    requests:
+      storage: 1Gi
+  # Décommente et adapte si tu utilises un StorageClass spécifique (ex: AWS EBS, Azure Disk)
+  # storageClassName: gp2

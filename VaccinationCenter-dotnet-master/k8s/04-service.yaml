@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vaccination-center-svc
+  namespace: default
+  labels:
+    app: vaccination-center
+spec:
+  selector:
+    app: vaccination-center
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP
+  # ClusterIP = interne au cluster (accès via Ingress)
+  # Passe en LoadBalancer si tu veux une IP publique directe (cloud)
+  type: ClusterIP

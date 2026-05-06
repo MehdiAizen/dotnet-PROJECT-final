@@ -1,0 +1,29 @@
+﻿apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vaccination-center-ingress
+  namespace: default
+  labels:
+    app: vaccination-center
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # Décommente pour HTTPS avec cert-manager (Let's Encrypt) :
+    # cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: vaccination.ton-domaine.com     # ← Remplace par ton domaine
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vaccination-center-svc
+                port:
+                  number: 80
+  # Décommente pour activer TLS :
+  # tls:
+  #   - hosts:
+  #       - vaccination.ton-domaine.com
+  #     secretName: vaccination-tls-secret

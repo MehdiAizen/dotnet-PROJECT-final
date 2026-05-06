@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vaccination-config
+  namespace: default
+  labels:
+    app: vaccination-center
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  ASPNETCORE_URLS: "http://+:8080"
+  # La connection string pointe vers le volume monté
+  ConnectionStrings__DefaultConnection: "Data Source=/app/data/vaccination.db"

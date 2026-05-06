@@ -1,0 +1,79 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vaccination-center
+  namespace: default
+  labels:
+    app: vaccination-center
+spec:
+  # ⚠️ SQLite supporte ReadWriteOnce → 1 seul replica actif à la fois
+  # Pour scaler horizontalement, migrer vers PostgreSQL
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vaccination-center
+  strategy:
+    type: Recreate          # Important avec SQLite + RWO PVC
+  template:
+    metadata:
+      labels:
+        app: vaccination-center
+    spec:
+      # Sécurité : ne pas tourner en root
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+
+      containers:
+        - name: vaccination-center
+          # ──────────────────────────────────────────────────────────────────
+          # Remplace par ton image buildée et pushée sur ton registry :
+          #   docker build -t ton-registry/vaccination-center:latest .
+          #   docker push ton-registry/vaccination-center:latest
+          # ──────────────────────────────────────────────────────────────────
+          image: ton-registry/vaccination-center:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+
+          # Variables d'environnement depuis le ConfigMap
+          envFrom:
+            - configMapRef:
+                name: vaccination-config
+
+          # Health checks
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            failureThreshold: 3
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+
+          # Limites de ressources
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+
+          # Monter le volume SQLite
+          volumeMounts:
+            - name: sqlite-storage
+              mountPath: /app/data
+
+      volumes:
+        - name: sqlite-storage
+          persistentVolumeClaim:
+            claimName: vaccination-sqlite-pvc
