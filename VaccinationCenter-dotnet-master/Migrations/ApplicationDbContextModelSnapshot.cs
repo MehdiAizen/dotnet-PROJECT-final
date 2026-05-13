@@ -134,14 +134,26 @@ namespace VaccinationCenter.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Login")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Nom")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PhotoPath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Prenom")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Role")
@@ -159,8 +171,9 @@ namespace VaccinationCenter.Migrations
                         new
                         {
                             Id = 1,
+                            CreatedAt = new DateTime(2026, 5, 13, 22, 30, 58, 806, DateTimeKind.Local).AddTicks(1968),
                             Login = "admin",
-                            Password = "$2a$11$pXUAnqgR07cDjU9TuYbAWekKzptmBYTSfPNWRocg1S2EomwuqS3R.",
+                            Password = "$2a$11$QBIVj.oyr3GH.pnQmwohcOirVtrWvwf8f0JPAuOe3nAulEl6zM55O",
                             Role = "Admin"
                         });
                 });

@@ -20,13 +20,15 @@ namespace VaccinationCenter.Services
             return BCrypt.Net.BCrypt.Verify(password, compte.Password) ? compte : null;
         }
 
-        public async Task<Compte> RegisterAsync(string login, string password)
+        public async Task<Compte> RegisterAsync(string login, string password, string? photoPath = null)
         {
             var compte = new Compte
             {
                 Login = login,
                 Password = BCrypt.Net.BCrypt.HashPassword(password),
-                Role = Role.User
+                Role = Role.User,
+                PhotoPath = photoPath,
+                CreatedAt = DateTime.Now
             };
             _context.Comptes.Add(compte);
             await _context.SaveChangesAsync();
