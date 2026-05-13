@@ -1,0 +1,48 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+
+  # Ton application Spring Boot
+  - job_name: 'military-backend'
+    static_configs:
+      - targets: ['military-backend:8081']
+    metrics_path: '/api/actuator/prometheus'
+    scrape_interval: 10s
+
+  # Métriques système
+  # FIX: node-exporter tourne en network_mode:host → on l'appelle via gateway Docker
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['host.docker.internal:9100']
+
+  # Prometheus lui-même
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Elasticsearch
+  - job_name: 'elasticsearch'
+    static_configs:
+      - targets: ['elasticsearch:9200']
+    metrics_path: '/_prometheus/metrics'
+
+  # Grafana
+  - job_name: 'grafana'
+    static_configs:
+      - targets: ['grafana:3000']
+    metrics_path: '/metrics'
+
+  # FIX: postgres-exporter et nginx-exporter commentés
+  # Ces containers n'existent pas dans docker-compose.soc.yml
+  # Prometheus plantait en essayant de les scraper → erreurs dans les logs
+  # Décommenter si tu ajoutes ces exporters plus tard :
+  #
+  # - job_name: 'postgres'
+  #   static_configs:
+  #     - targets: ['postgres-exporter:9187']
+  #
+  # - job_name: 'nginx-dmz'
+  #   static_configs:
+  #     - targets: ['nginx-exporter:9113']

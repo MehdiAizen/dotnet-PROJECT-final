@@ -1,0 +1,17 @@
+# logstash/config/logstash.yml
+# Fichier manquant — Logstash ne démarrait pas sans lui
+
+http.host: "0.0.0.0"
+http.port: 9600
+
+path.config: /usr/share/logstash/pipeline
+path.logs: /var/log/logstash
+
+pipeline.workers: 2
+pipeline.batch.size: 125
+pipeline.batch.delay: 50
+
+# Désactive le monitoring X-Pack (pas de licence)
+xpack.monitoring.enabled: false
+
+log.level: info

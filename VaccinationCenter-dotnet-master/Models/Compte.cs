@@ -26,5 +26,10 @@ namespace VaccinationCenter.Models
 
         [Required(ErrorMessage = "Le rôle est obligatoire")]
         public Role Role { get; set; } = Role.User;
+
+        public string? PhotoPath { get; set; }
+        public string? Nom { get; set; }
+        public string? Prenom { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
     }
 }
